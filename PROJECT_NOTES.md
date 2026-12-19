@@ -35,6 +35,8 @@ Log today's workout, and the app suggests what to do in the next session.
 | 2026-12-19 | First suggestion ever (no workouts saved): upper, with the most popular exercises |
 | 2026-12-19 | Saved workouts can be deleted but not edited in version 1 |
 | 2026-12-19 | Stay on Java 22 for now; move to 25 (LTS) later, before putting the app online |
+| 2026-12-19 | Flyway creates the tables; Hibernate only validates them |
+| 2026-12-19 | Backend: Spring Boot 4.2.1, compiled for Java 21 (runs on the installed Java 22) |
 
 ## First version
 
@@ -141,9 +143,9 @@ Response of `GET /api/workouts/next` (`lastSets` is empty if there is no earlier
 - [x] 4. Design the data model and REST API
 - [ ] 5. Set up the project
   - [x] Git repository
-  - [ ] Database: PostgreSQL 17 in Docker, using `docker-compose.yml` (next; Bobby creates the file, Claude gives the content)
-  - [ ] Backend: Spring Boot project in `backend/`
-  - [ ] Frontend: React + TypeScript project in `frontend/`
+  - [x] Database: PostgreSQL 17 in Docker, using `docker-compose.yml`
+  - [x] Backend: Spring Boot project in `backend/`
+  - [ ] Frontend: React + TypeScript project in `frontend/` (next)
 - [ ] 6. Build feature by feature
 
 ## Setup checklist (checked 2026-12-19)
