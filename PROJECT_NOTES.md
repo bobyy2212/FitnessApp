@@ -141,12 +141,13 @@ Response of `GET /api/workouts/next` (`lastSets` is empty if there is no earlier
 - [x] 2. Define the first version
 - [x] 3. Choose the tech stack
 - [x] 4. Design the data model and REST API
-- [ ] 5. Set up the project
+- [x] 5. Set up the project
   - [x] Git repository
   - [x] Database: PostgreSQL 17 in Docker, using `docker-compose.yml`
   - [x] Backend: Spring Boot project in `backend/`
-  - [ ] Frontend: React + TypeScript project in `frontend/` (next)
-- [ ] 6. Build feature by feature
+  - [x] Frontend: React + TypeScript project in `frontend/` (Vite)
+  - [x] First React exercise: "Sets done" counter with add and reset buttons. Covered: JSX, `useState`, `onClick`, arrow functions
+- [ ] 6. Build feature by feature (next: Log workout screen)
 
 ## Setup checklist (checked 2026-12-19)
 
@@ -155,3 +156,13 @@ Response of `GET /api/workouts/next` (`lastSets` is empty if there is no earlier
 - [x] Git
 - [x] Docker Desktop installed (must be started before use)
 - [x] Node.js 26.15.1 (LTS), npm 11.21.3
+
+## Daily start
+
+1. Open Docker Desktop, then run `docker compose up -d` in the project root.
+2. Frontend: `npm run dev` in `frontend/`, then open http://localhost:5173.
+
+Norton replaces HTTPS certificates, which breaks Java and possibly Node downloads:
+
+- Maven: fixed with the user variable `MAVEN_OPTS=-Djavax.net.ssl.trustStoreType=Windows-ROOT`.
+- npm, only if it shows a certificate error: `$env:NODE_USE_SYSTEM_CA = "1"`.
