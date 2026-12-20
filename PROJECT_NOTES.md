@@ -147,7 +147,15 @@ Response of `GET /api/workouts/next` (`lastSets` is empty if there is no earlier
   - [x] Backend: Spring Boot project in `backend/`
   - [x] Frontend: React + TypeScript project in `frontend/` (Vite)
   - [x] First React exercise: "Sets done" counter with add and reset buttons. Covered: JSX, `useState`, `onClick`, arrow functions
-- [ ] 6. Build feature by feature (next: Log workout screen)
+- [ ] 6. Build feature by feature
+  - [ ] Log workout screen, in small pieces:
+    - [x] 1. Show a list of exercises from a hardcoded array (type, array, `map`)
+    - [ ] 2. Pick an exercise and add it to today's workout (next)
+    - [ ] 3. Add sets with reps and weight (inputs, forms)
+    - [ ] 4. Backend together: `GET /api/exercises`, `POST /api/workouts`
+    - [ ] 5. Connect the frontend to the backend
+  - The "Sets done" counter in `App.tsx` is temporary; replace it when real sets arrive.
+- Concepts learned are summarised in `LEARNING_NOTES.md`.
 
 ## Setup checklist (checked 2026-12-19)
 
