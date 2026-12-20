@@ -1,18 +1,16 @@
 import { useState } from 'react'
 
 type Exercise = {
-        id: number
-        name: string
-        muscleGroup: string
-    }
+  id: number
+  name: string
+  muscleGroup: string
+}
 
-const exercises:Exercise[] =[
-    { id: 1, name:'Bench press', muscleGroup: 'Chest'},
-    { id: 2, name:'Lat pulldown', muscleGroup: 'Back'},
-    { id: 3, name:'Overhead press', muscleGroup: 'Shoulders'}
-    ]
-
-
+const exercises: Exercise[] = [
+  { id: 1, name: 'Bench press', muscleGroup: 'Chest' },
+  { id: 2, name: 'Lat pulldown', muscleGroup: 'Back' },
+  { id: 3, name: 'Overhead press', muscleGroup: 'Shoulders' },
+]
 
 function App() {
   const name = 'Bobyy'
@@ -22,14 +20,16 @@ function App() {
     <>
       <h1>Welcome to Fitness Mania</h1>
       <p>Welcome, {name}!</p>
-      <p>Sets done today {setsDone} </p>
+      <p>Sets done today {setsDone}</p>
       <button onClick={() => setSetsDone(setsDone + 1)}>Add set</button>
       <button onClick={() => setSetsDone(0)}>Reset set</button>
-              <ul>
-                {exercises.map((exercise) => (
-                  <li key={exercise.id}>{exercise.name} ({exercise.muscleGroup})</li>
-                ))}
-              </ul>
+      <ul>
+        {exercises.map((exercise) => (
+          <li key={exercise.id}>
+            {exercise.name} ({exercise.muscleGroup})
+          </li>
+        ))}
+      </ul>
     </>
   )
 }
