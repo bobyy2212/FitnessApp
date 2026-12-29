@@ -15,6 +15,7 @@ const exercises: Exercise[] = [
 function App() {
   const name = 'Bobyy'
   const [setsDone, setSetsDone] = useState(0)
+  const [todaysExercises, setTodaysExercises] = useState<Exercise[]>([])
 
   return (
     <>
@@ -27,9 +28,12 @@ function App() {
         {exercises.map((exercise) => (
           <li key={exercise.id}>
             {exercise.name} ({exercise.muscleGroup})
+            <button onClick={() => setTodaysExercises([...todaysExercises,exercise]) }>Add</button>
           </li>
         ))}
       </ul>
+
+       <p>Exercises today: {todaysExercises.length}</p>
     </>
   )
 }
