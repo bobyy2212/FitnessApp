@@ -37,6 +37,8 @@ Log today's workout, and the app suggests what to do in the next session.
 | 2026-12-19 | Stay on Java 22 for now; move to 25 (LTS) later, before putting the app online |
 | 2026-12-19 | Flyway creates the tables; Hibernate only validates them |
 | 2026-12-19 | Backend: Spring Boot 4.2.1, compiled for Java 21 (runs on the installed Java 22) |
+| 2026-12-29 | An exercise can be added to a workout only once; extra rounds are more sets of it |
+| 2026-12-29 | Code is on GitHub: https://github.com/bobyy2212/FitnessApp (branch `master`) |
 
 ## First version
 
@@ -150,11 +152,11 @@ Response of `GET /api/workouts/next` (`lastSets` is empty if there is no earlier
 - [ ] 6. Build feature by feature
   - [ ] Log workout screen, in small pieces:
     - [x] 1. Show a list of exercises from a hardcoded array (type, array, `map`)
-    - [ ] 2. Pick an exercise and add it to today's workout (next)
-    - [ ] 3. Add sets with reps and weight (inputs, forms)
+    - [x] 2. Pick an exercise and add it to today's workout (array state, spread, `some`, `disabled`)
+    - [ ] 3. Add sets with reps and weight (inputs, forms) (next)
     - [ ] 4. Backend together: `GET /api/exercises`, `POST /api/workouts`
     - [ ] 5. Connect the frontend to the backend
-  - The "Sets done" counter in `App.tsx` is temporary; replace it when real sets arrive.
+  - The "Sets done" counter was removed on 2026-12-29.
 - Concepts learned are summarised in `LEARNING_NOTES.md`.
 
 ## Setup checklist (checked 2026-12-19)
@@ -167,10 +169,11 @@ Response of `GET /api/workouts/next` (`lastSets` is empty if there is no earlier
 
 ## Daily start
 
-1. Open Docker Desktop, then run `docker compose up -d` in the project root.
-2. Frontend: `npm run dev` in `frontend/`, then open http://localhost:5173.
+1. Open Docker Desktop, then run `docker compose up -d` in the project root. This starts only the database.
+2. Frontend: `npm run dev` in `frontend/`, then open http://localhost:5173. Keep that terminal open; "localhost refused to connect" means the dev server isn't running.
 
 Norton replaces HTTPS certificates, which breaks Java and possibly Node downloads:
 
 - Maven: fixed with the user variable `MAVEN_OPTS=-Djavax.net.ssl.trustStoreType=Windows-ROOT`.
 - npm, only if it shows a certificate error: `$env:NODE_USE_SYSTEM_CA = "1"`.
+- Git push/pull: fixed for this repository with `git config http.sslBackend schannel` (uses the Windows certificate store).

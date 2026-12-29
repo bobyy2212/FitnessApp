@@ -96,6 +96,76 @@ An array of them: `const exercises: Exercise[] = [ { id: 1, name: 'Bench press',
 - Each item needs a unique `key`, so React can tell them apart.
 - `))}` closes, in order: `=> (`, `map(`, then `{exercises`.
 
+## Session 2 (2026-12-29): Lists in state
+
+### Lists in HTML: `<ul>` and `<li>`
+
+- `<ul>` (unordered list) is the box: a list with bullet points.
+- `<li>` (list item) is one bullet, always inside a `<ul>`.
+- `<ol>` (ordered list) numbers the items instead.
+
+With `map`, you write the `<ul>` once and `map` fills it with one `<li>` per item.
+
+### An array in state
+
+```tsx
+const [todaysExercises, setTodaysExercises] = useState<Exercise[]>([])
+```
+
+- `([])`: the list starts empty.
+- `<Exercise[]>`: tells TypeScript what the list will hold. With an empty start, it can't guess.
+
+### Adding to the list: spread `...`
+
+```tsx
+setTodaysExercises([...todaysExercises, exercise])
+```
+
+- `...todaysExercises` means "all the items already in the list". The line builds a **new** list: the old items plus `exercise` at the end.
+- Never use `todaysExercises.push(exercise)`. It changes the list directly, and React won't notice (same rule as `setsDone = setsDone + 1`).
+- Without the dots, `[todaysExercises, exercise]` puts the whole old list inside the new one as its first item: a list inside a list. TypeScript underlines it in red.
+- Picture a gym bag: the dots tip the old bag out into the new one, while no dots puts the whole old bag inside the new one.
+
+### `some` and `===`
+
+```tsx
+todaysExercises.some((e) => e.id === exercise.id)
+```
+
+- `some` asks "does at least one item match?" and gives `true` or `false`. Same as `stream().anyMatch()` in Java.
+- `===` means "is equal to". Always use three `=`.
+- `e` is a short name for each item, chosen so it doesn't clash with `exercise` from the outer `map`.
+
+### Disabling a button
+
+```tsx
+<button disabled={todaysExercises.some((e) => e.id === exercise.id)}>Add</button>
+```
+
+- `disabled={true}` greys the button out and stops clicks.
+- Each click changes the state, React redraws, and every button asks its question again. You never switch a button off yourself.
+
+### Keys must be unique
+
+- Adding the same exercise twice gave two `<li>` with the same `key`. React warned in the console (F12): "Encountered two children with the same key".
+- React uses keys to tell items apart. Duplicates can make it mix items up.
+- The fix chosen: each exercise can be added only once (the Add button is disabled after that).
+
+### Brackets in `map`, again
+
+```tsx
+{todaysExercises.map((exercise) => (
+  <li key={exercise.id}>{exercise.name}</li>
+))}
+```
+
+- The lambda goes **inside** `map( ... )`: `map((exercise) => (`, not `map(exercise) => (`.
+- Use the same variable name inside as in `(exercise) =>`.
+- Close with `))}`, every time.
+- When stuck, copy the shape of a list that already works.
+
+## General tips
+
 ### Fixing errors
 
 - With several errors, fix the **first** one. The others are often caused by it.
@@ -111,4 +181,5 @@ An array of them: `const exercises: Exercise[] = [ { id: 1, name: 'Bench press',
 | Ctrl + Alt + O | Remove unused imports |
 | Ctrl + / | Comment or uncomment the line |
 | Ctrl + D | Duplicate the line |
+| Ctrl + Y | Delete the line |
 | Alt + Shift + Up/Down | Move the line |
